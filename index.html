@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Swastik’s Arcade | Snake</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#10162a;--edge:#304568;--text:#eff4ff;--muted:#b5c3e0;--mint:#6fffe1;--food:#dfadff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#222c4d,var(--bg) 65%);color:var(--text);min-height:100vh}main{width:min(100% - 2rem,31rem);margin:auto;padding:2rem 0}.eyebrow{margin:0;color:var(--mint);font-size:.8rem;letter-spacing:.17em;text-transform:uppercase}h1{font-size:clamp(1.6rem,7vw,3rem);line-height:1;margin:.55rem 0 .65rem;letter-spacing:-.06em}p{line-height:1.5}.hint,header p:last-child{color:var(--muted);font-size:.85rem}.panel{padding:clamp(.65rem,3vw,1.15rem);background:var(--card);border:1px solid var(--edge);border-radius:1rem;box-shadow:0 1.5rem 4rem #0007}.hud,.actions{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}.hud{margin:0 0 .7rem}.hud p{margin:0}#score{color:var(--mint);font-weight:bold}#state{color:var(--muted);font-size:.82rem}canvas{display:block;width:100%;height:auto;aspect-ratio:1;background:#0b1225;border:1px solid var(--edge);border-radius:.55rem}.actions{margin:.75rem 0}.actions button{flex:1}button{min-width:2.9rem;min-height:2.9rem;padding:.45rem .7rem;border-radius:.55rem;border:1px solid var(--edge);background:#202e50;color:var(--text);font:inherit;cursor:pointer;touch-action:manipulation}button:hover{background:#304568}button:focus-visible{outline:2px solid var(--food);outline-offset:3px}button:disabled{opacity:.5;cursor:default}#start{background:var(--mint);color:#072415;border-color:var(--mint);font-weight:bold}.dpad{display:grid;grid-template-columns:repeat(3,minmax(2.9rem,4.2rem));grid-template-areas:'. u .' 'l d r';justify-content:center;gap:.3rem}.dpad button{font-size:1.2rem}.hint{margin:.8rem 0 0;text-align:center}a{color:var(--mint)}
+</style>
+<main>
+<header><p class="eyebrow">01 / Browser Arcade</p><h1>Swastik’s Arcade</h1><p>Snake. Collect the purple squares and stay alive.</p></header>
+<section class="panel" aria-label="Snake game">
+<div class="hud"><p>Score <output id="score">0</output></p><p id="state" role="status" aria-live="polite">Ready. Press Start.</p></div>
+<canvas id="board" width="360" height="360" role="img" aria-label="Snake game board" aria-describedby="help">This game needs a browser that supports canvas.</canvas>
+<div class="actions"><button id="start" type="button">Start</button><button id="pause" type="button" disabled>Pause</button></div>
+<div class="dpad" role="group" aria-label="Direction controls">
+<button style="grid-area:u" type="button" data-key="up" aria-label="Move up">↑</button>
+<button style="grid-area:l" type="button" data-key="left" aria-label="Move left">←</button>
+<button style="grid-area:d" type="button" data-key="down" aria-label="Move down">↓</button>
+<button style="grid-area:r" type="button" data-key="right" aria-label="Move right">→</button>
+</div>
+<p class="hint" id="help">Arrows or WASD to steer. P to pause. R to restart.</p>
+</section>
+<p class="hint"><a href="https://github.com/Swastikthakur">Back to my GitHub profile</a></p>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const board=byId('board'),ctx=board.getContext('2d'),score=byId('score'),state=byId('state'),start=byId('start'),pause=byId('pause');
+const size=18,cell=board.width/size;
+const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
+const keys={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
+let snake,food,dir,next,changed,points,mode='ready',timer;
+const same=(a,b)=>a.x===b.x&&a.y===b.y;
+function draw(){
+  ctx.fillStyle='#0b1225';ctx.fillRect(0,0,board.width,board.height);
+  ctx.strokeStyle='#1d2a44';ctx.lineWidth=1;ctx.beginPath();
+  for(let i=1;i<size;i++){const p=i*cell+.5;ctx.moveTo(p,0);ctx.lineTo(p,board.height);ctx.moveTo(0,p);ctx.lineTo(board.width,p)}
+  ctx.stroke();
+  function square(p,color,pad){ctx.fillStyle=color;ctx.fillRect(p.x*cell+pad,p.y*cell+pad,cell-2*pad,cell-2*pad)}
+  if(food)square(food,'#dfadff',4);
+  snake.forEach((p,i)=>square(p,i?'#388d91':'#6fffe1',2));
+}
+function setMode(nextMode,message){
+  clearInterval(timer);mode=nextMode;state.textContent=message;
+  start.textContent=mode==='ready'?'Start':mode==='over'?'Play again':'Restart';
+  pause.textContent=mode==='paused'?'Resume':'Pause';
+  pause.disabled=mode!=='playing'&&mode!=='paused';
+  if(mode==='playing')timer=setInterval(step,125);
+}
+function placeFood(){
+  const occupied=new Set(snake.map(p=>p.y*size+p.x)),free=[];
+  for(let i=0;i<size*size;i++)if(!occupied.has(i))free.push(i);
+  if(!free.length)return null;
+  const i=free[Math.floor(Math.random()*free.length)];return {x:i%size,y:Math.floor(i/size)};
+}
+function reset(){snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];dir=next=dirs.right;changed=false;points=0;score.value=0;food={x:12,y:9};draw()}
+function begin(){reset();setMode('playing','Playing')}
+function step(){
+  dir=next;changed=false;
+  const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y},eat=food&&same(h,food);
+  const occupied=eat?snake:snake.slice(0,-1);
+  if(h.x<0||h.y<0||h.x>=size||h.y>=size||occupied.some(p=>same(p,h))){setMode('over','Game over. Score '+points+'.');return}
+  snake.unshift(h);
+  if(eat){score.value=++points;food=placeFood();if(!food)setMode('over','Board cleared! Score '+points+'.')}else snake.pop();
+  draw();
+}
+function steer(key){
+  if(mode==='ready')begin();if(mode!=='playing'||changed)return;
+  const d=dirs[key];if(d.x===-dir.x&&d.y===-dir.y)return;
+  if(d===dir)return;next=d;changed=true;
+}
+function togglePause(){if(mode==='playing')setMode('paused','Paused');else if(mode==='paused')setMode('playing','Playing')}
+start.addEventListener('click',begin);pause.addEventListener('click',togglePause);
+document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>steer(b.dataset.key)));
+window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(Object.hasOwn(keys,k)){e.preventDefault();steer(keys[k])}else if(k==='p'){e.preventDefault();togglePause()}else if(k==='r'){e.preventDefault();begin()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')setMode('paused','Paused')});
+reset();
+</script>
+</html>
