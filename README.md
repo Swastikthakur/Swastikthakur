@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./arcade-intro.gif" alt="Swastik Thakur | AI engineer in Bengaluru. A pixel snake crosses the arcade marquee." width="860">
+<img src="./ai-agent-banner.gif" alt="Swastik Thakur | AI engineer in Bengaluru. Voice agents, conversational AI, and image generation: a spoken request becomes a chat reply and a forest poster." width="860">
 
 [**LinkedIn**](https://www.linkedin.com/in/swastik-thakur0727/) · [**Repositories**](https://github.com/Swastikthakur?tab=repositories) · [**Explore the AI Workbench**](https://swastikthakur.github.io/Swastikthakur/)
 
