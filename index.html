@@ -1,80 +1,81 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Swastik’s Arcade | Snake</title>
+<title>Swastik Thakur | AI Workbench</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--card:#10162a;--edge:#304568;--text:#eff4ff;--muted:#b5c3e0;--mint:#6fffe1;--food:#dfadff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#222c4d,var(--bg) 65%);color:var(--text);min-height:100vh}main{width:min(100% - 2rem,31rem);margin:auto;padding:2rem 0}.eyebrow{margin:0;color:var(--mint);font-size:.8rem;letter-spacing:.17em;text-transform:uppercase}h1{font-size:clamp(1.6rem,7vw,3rem);line-height:1;margin:.55rem 0 .65rem;letter-spacing:-.06em}p{line-height:1.5}.hint,header p:last-child{color:var(--muted);font-size:.85rem}.panel{padding:clamp(.65rem,3vw,1.15rem);background:var(--card);border:1px solid var(--edge);border-radius:1rem;box-shadow:0 1.5rem 4rem #0007}.hud,.actions{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}.hud{margin:0 0 .7rem}.hud p{margin:0}#score{color:var(--mint);font-weight:bold}#state{color:var(--muted);font-size:.82rem}canvas{display:block;width:100%;height:auto;aspect-ratio:1;background:#0b1225;border:1px solid var(--edge);border-radius:.55rem}.actions{margin:.75rem 0}.actions button{flex:1}button{min-width:2.9rem;min-height:2.9rem;padding:.45rem .7rem;border-radius:.55rem;border:1px solid var(--edge);background:#202e50;color:var(--text);font:inherit;cursor:pointer;touch-action:manipulation}button:hover{background:#304568}button:focus-visible{outline:2px solid var(--food);outline-offset:3px}button:disabled{opacity:.5;cursor:default}#start{background:var(--mint);color:#072415;border-color:var(--mint);font-weight:bold}.dpad{display:grid;grid-template-columns:repeat(3,minmax(2.9rem,4.2rem));grid-template-areas:'. u .' 'l d r';justify-content:center;gap:.3rem}.dpad button{font-size:1.2rem}.hint{margin:.8rem 0 0;text-align:center}a{color:var(--mint)}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a30;--line:#344463;--mint:#72f8d7;--text:#eef4ff;--muted:#b9c6e0;--lilac:#dcbaff;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 0,#263353,var(--bg) 46%);color:var(--text);min-height:100vh}main{width:min(70rem,100% - 2rem);margin:auto;padding:3rem 0 2rem}a{color:var(--mint)}a:hover{text-decoration-thickness:2px}.tag,label,.mono,.step{font-family:ui-monospace,monospace}.tag{color:var(--mint);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:.94;letter-spacing:-.075em;margin:.5rem 0 1rem}h2{margin:.25rem 0 .8rem;letter-spacing:-.035em;font-size:clamp(1.55rem,4vw,2.15rem)}p{line-height:1.55}.lead{color:var(--muted);max-width:54ch;margin-bottom:1.7rem}.bar{display:flex;gap:.5rem;flex-wrap:wrap}.bar button,button.action{border:1px solid var(--line);background:#202d4b;color:var(--text);min-height:2.65rem;border-radius:.55rem;padding:.52rem .85rem;font:inherit;cursor:pointer}.bar button[aria-pressed=true],button.action{background:var(--mint);color:#08261f;border-color:var(--mint);font-weight:680}button:hover{filter:brightness(1.15)}:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}.panel{border:1px solid var(--line);background:var(--panel);padding:clamp(.9rem,4vw,2rem);border-radius:1rem;margin-top:.85rem;box-shadow:0 1.4rem 4.5rem #0005}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem}@media(max-width:700px){main{padding-top:2rem}.grid{grid-template-columns:1fr}}.box{border:1px solid var(--line);border-radius:.7rem;background:#0d1528;padding:1rem;min-width:0}label{display:block;margin-bottom:.5rem;color:var(--muted)}select,input[type=range]{display:block;width:100%}select{padding:.6rem;border:1px solid var(--line);border-radius:.35rem;background:#1c2946;color:var(--text);font-size:1rem}.output{margin:0;color:var(--mint);font-size:1.12rem}small,.muted{color:var(--muted)}.flow{display:grid;gap:.55rem;padding:0;margin:1rem 0 0;list-style:none}.step{padding:.6rem;border-left:2px solid var(--mint);background:#202b49;animation:show .28s both;animation-delay:calc(var(--i)*65ms)}@keyframes show{from{opacity:0;transform:translateY(.28rem)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}.vision{height:11rem;position:relative;overflow:hidden;border-radius:.5rem;border:1px solid var(--line);background:linear-gradient(155deg,#172a31 25%,#274a40 25% 45%,#284135 45% 62%,#49614b 62%)}.target{position:absolute;border:2px solid var(--mint);color:#071b19;font:600 .73rem ui-monospace,monospace}.target b{background:var(--mint);padding:2px 3px;display:inline-block}.t0{left:9%;top:28%;width:36%;height:53%}.t1{left:54%;top:48%;width:28%;height:32%}.t2{left:63%;top:10%;width:29%;height:26%}footer{display:flex;flex-wrap:wrap;gap:1rem;padding-top:1.2rem;font-size:.9rem}
 </style>
+</head>
+<body>
 <main>
-<header><p class="eyebrow">01 / Browser Arcade</p><h1>Swastik’s Arcade</h1><p>Snake. Collect the purple squares and stay alive.</p></header>
-<section class="panel" aria-label="Snake game">
-<div class="hud"><p>Score <output id="score">0</output></p><p id="state" role="status" aria-live="polite">Ready. Press Start.</p></div>
-<canvas id="board" width="360" height="360" role="img" aria-label="Snake game board" aria-describedby="help">This game needs a browser that supports canvas.</canvas>
-<div class="actions"><button id="start" type="button">Start</button><button id="pause" type="button" disabled>Pause</button></div>
-<div class="dpad" role="group" aria-label="Direction controls">
-<button style="grid-area:u" type="button" data-key="up" aria-label="Move up">↑</button>
-<button style="grid-area:l" type="button" data-key="left" aria-label="Move left">←</button>
-<button style="grid-area:d" type="button" data-key="down" aria-label="Move down">↓</button>
-<button style="grid-area:r" type="button" data-key="right" aria-label="Move right">→</button>
-</div>
-<p class="hint" id="help">Arrows or WASD to steer. P to pause. R to restart.</p>
+<p class="tag">Swastik Thakur · AI Engineer · Bengaluru</p>
+<h1>AI Workbench</h1>
+<p class="lead">Explore three simplified examples of the systems I work on. Change an input and see what the system would do next.</p>
+<nav aria-label="Demo picker" class="bar">
+<button type="button" data-demo="voice" aria-pressed="true">Voice AI</button>
+<button type="button" data-demo="vision" aria-pressed="false">Computer vision</button>
+<button type="button" data-demo="chat" aria-pressed="false">Chatbot automation</button>
+</nav>
+<section class="panel" aria-labelledby="demo-title">
+<p class="tag">Interactive simulation · synthetic data</p>
+<h2 id="demo-title">Voice AI: Decide the next step</h2>
+<div class="grid"><div class="box" id="controls"></div><div class="box" id="result" aria-live="polite"></div></div>
+<p class="muted" id="context"></p>
 </section>
-<p class="hint"><a href="https://github.com/Swastikthakur">Back to my GitHub profile</a></p>
+<footer aria-label="Portfolio links">
+<a href="https://github.com/Swastikthakur">GitHub profile</a>
+<a href="https://github.com/Swastikthakur/AMBUSWIFT">AmbuSwift</a>
+<a href="https://www.linkedin.com/in/swastik-thakur0727/">LinkedIn</a>
+<a href="./snake.html">Bonus: Play Snake</a>
+</footer>
 </main>
 <script>
 'use strict';
+const voice={
+ busy:{label:'“I’m driving. Call me tomorrow.”',decision:'Stop and schedule a callback',flow:['Detect busy or unsafe-to-talk intent','Confirm a suitable time','Record callback details in the CRM']},
+ interested:{label:'“I’m interested. Can someone explain the details?”',decision:'Hand off to a person',flow:['Detect interest','Capture a short summary','Route the lead with context']},
+ declined:{label:'“No thanks. Please stop calling.”',decision:'End and respect the opt-out',flow:['Detect the opt-out','End the call politely','Record suppression for future outreach']}
+};
+const chat={
+ status:{label:'“Where can I check my request status?”',decision:'Return the status link',flow:['Recognize the status question','Look up the approved help resource','Send the status link']},
+ unknown:{label:'“Can you promise this will be approved?”',decision:'Don’t invent an answer',flow:['Recognize a request outside supported answers','Explain the limit','Offer to connect a human']},
+ handoff:{label:'“Can I talk to a person?”',decision:'Open a human handoff',flow:['Recognize the handoff request','Collect a short, non-sensitive summary','Route the conversation to support']}
+};
+const detections=[{name:'Deer',score:94},{name:'Boar',score:71},{name:'Bird',score:43}];
+const filterDetections=t=>detections.filter(d=>d.score>=t);
+// UI
 const byId=id=>document.getElementById(id);
-const board=byId('board'),ctx=board.getContext('2d'),score=byId('score'),state=byId('state'),start=byId('start'),pause=byId('pause');
-const size=18,cell=board.width/size;
-const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
-const keys={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
-let snake,food,dir,next,changed,points,mode='ready',timer;
-const same=(a,b)=>a.x===b.x&&a.y===b.y;
-function draw(){
-  ctx.fillStyle='#0b1225';ctx.fillRect(0,0,board.width,board.height);
-  ctx.strokeStyle='#1d2a44';ctx.lineWidth=1;ctx.beginPath();
-  for(let i=1;i<size;i++){const p=i*cell+.5;ctx.moveTo(p,0);ctx.lineTo(p,board.height);ctx.moveTo(0,p);ctx.lineTo(board.width,p)}
-  ctx.stroke();
-  function square(p,color,pad){ctx.fillStyle=color;ctx.fillRect(p.x*cell+pad,p.y*cell+pad,cell-2*pad,cell-2*pad)}
-  if(food)square(food,'#dfadff',4);
-  snake.forEach((p,i)=>square(p,i?'#388d91':'#6fffe1',2));
+const t=byId('demo-title'), c=byId('controls'), r=byId('result'), cx=byId('context');
+const buttons=[...document.querySelectorAll('[data-demo]')];
+const state={voice:'busy',vision:65,chat:'status'};
+function flows(items){return '<ol class="flow">'+items.map((v,i)=>'<li class="step" style="--i:'+i+'">'+v+'</li>').join('')+'</ol>'}
+function showRoute(map,key){const row=map[key];r.innerHTML='<p class="output">'+row.decision+'</p>'+flows(row.flow)}
+function showVision(v){
+ const items=filterDetections(v);
+ const boxes=items.map(d=>'<span class="target t'+detections.indexOf(d)+'"><b>'+d.name+' '+d.score+'%</b></span>').join('');
+ r.innerHTML='<p class="output">'+items.length+' detections kept</p><div class="vision" role="img" aria-label="'+(items.map(d=>d.name+' '+d.score+' percent').join(', ')||'No detections above the cutoff')+'">'+boxes+'</div>';
 }
-function setMode(nextMode,message){
-  clearInterval(timer);mode=nextMode;state.textContent=message;
-  start.textContent=mode==='ready'?'Start':mode==='over'?'Play again':'Restart';
-  pause.textContent=mode==='paused'?'Resume':'Pause';
-  pause.disabled=mode!=='playing'&&mode!=='paused';
-  if(mode==='playing')timer=setInterval(step,125);
+function selectDemo(name){
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demo===name)));
+ if(name==='vision'){
+  t.textContent='Computer vision: Tune a confidence cutoff';
+  cx.textContent='Inspired by my wildlife CCTV work. The scene and scores are fixed examples, not live model predictions.';
+  c.innerHTML='<label for="cutoff">Confidence threshold: <output id="cutoff-value">'+state.vision+'%</output></label><input id="cutoff" type="range" min="30" max="99" value="'+state.vision+'"><p class="muted">Raise the cutoff to remove weaker detections. Lower it to inspect candidates you might otherwise miss.</p>';
+  byId('cutoff').addEventListener('input',e=>{state.vision=Number(e.target.value);byId('cutoff-value').textContent=state.vision+'%';showVision(state.vision)});
+  showVision(state.vision);return;
+ }
+ const map=name==='voice'?voice:chat;
+ t.textContent=name==='voice'?'Voice AI: Decide the next step':'Chatbot automation: Pick a support route';
+ cx.textContent=name==='voice'?'Inspired by my outbound calling workflow and CRM handoffs. This demo makes no phone calls.':'A sample support flow showing how a chatbot can answer, decline to guess, or hand off. No messages are sent.';
+ c.innerHTML='<label for="example">Choose an example message</label><select id="example">'+Object.entries(map).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join('')+'</select><p class="muted">Change the message to see the decision and the steps it triggers.</p>';
+ byId('example').value=state[name];
+ byId('example').addEventListener('change',e=>{state[name]=e.target.value;showRoute(map,state[name])});
+ showRoute(map,state[name]);
 }
-function placeFood(){
-  const occupied=new Set(snake.map(p=>p.y*size+p.x)),free=[];
-  for(let i=0;i<size*size;i++)if(!occupied.has(i))free.push(i);
-  if(!free.length)return null;
-  const i=free[Math.floor(Math.random()*free.length)];return {x:i%size,y:Math.floor(i/size)};
-}
-function reset(){snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];dir=next=dirs.right;changed=false;points=0;score.value=0;food={x:12,y:9};draw()}
-function begin(){reset();setMode('playing','Playing')}
-function step(){
-  dir=next;changed=false;
-  const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y},eat=food&&same(h,food);
-  const occupied=eat?snake:snake.slice(0,-1);
-  if(h.x<0||h.y<0||h.x>=size||h.y>=size||occupied.some(p=>same(p,h))){setMode('over','Game over. Score '+points+'.');return}
-  snake.unshift(h);
-  if(eat){score.value=++points;food=placeFood();if(!food)setMode('over','Board cleared! Score '+points+'.')}else snake.pop();
-  draw();
-}
-function steer(key){
-  if(mode==='ready')begin();if(mode!=='playing'||changed)return;
-  const d=dirs[key];if(d.x===-dir.x&&d.y===-dir.y)return;
-  if(d===dir)return;next=d;changed=true;
-}
-function togglePause(){if(mode==='playing')setMode('paused','Paused');else if(mode==='paused')setMode('playing','Playing')}
-start.addEventListener('click',begin);pause.addEventListener('click',togglePause);
-document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>steer(b.dataset.key)));
-window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(Object.hasOwn(keys,k)){e.preventDefault();steer(keys[k])}else if(k==='p'){e.preventDefault();togglePause()}else if(k==='r'){e.preventDefault();begin()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')setMode('paused','Paused')});
-reset();
+buttons.forEach(b=>b.addEventListener('click',()=>selectDemo(b.dataset.demo)));
+selectDemo('voice');
 </script>
+</body>
 </html>

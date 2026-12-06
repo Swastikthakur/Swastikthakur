@@ -2,7 +2,7 @@
 
 <img src="./arcade-intro.gif" alt="Swastik Thakur | AI engineer in Bengaluru. A pixel snake crosses the arcade marquee." width="860">
 
-[**LinkedIn**](https://www.linkedin.com/in/swastik-thakur0727/) · [**Repositories**](https://github.com/Swastikthakur?tab=repositories) · [**Play Snake**](https://swastikthakur.github.io/Swastikthakur/)
+[**LinkedIn**](https://www.linkedin.com/in/swastik-thakur0727/) · [**Repositories**](https://github.com/Swastikthakur?tab=repositories) · [**Explore the AI Workbench**](https://swastikthakur.github.io/Swastikthakur/)
 
 </div>
 
@@ -18,8 +18,29 @@ I’m an AI engineer in Bengaluru. I work across **computer vision, image recogn
 
 **Tools I reach for:** Python, FastAPI, PyTorch, OpenCV, Node.js, React Native, AWS, Docker, and n8n.
 
-## Arcade
+## Try the work
 
-[**Play Swastik’s Snake**](https://swastikthakur.github.io/Swastikthakur/) in your browser. Arrow keys, WASD, or the touch controls all work. The game is plain HTML, CSS, and JavaScript.
+Open the [**AI Workbench**](https://swastikthakur.github.io/Swastikthakur/) to try three interactive simulations. They use synthetic examples, not live services or employer data.
 
-The banner is a custom animation, separate from GitHub’s real contribution activity below.
+<details>
+<summary><strong>Voice AI</strong> · Try a callback, a handoff, or an opt-out</summary>
+
+Pick a sample caller response to see which action the workflow takes and why.
+
+</details>
+
+<details>
+<summary><strong>Computer vision</strong> · Move the confidence threshold</summary>
+
+Change the cutoff on a sample wildlife scene to see which detections survive filtering.
+
+</details>
+
+<details>
+<summary><strong>Chatbot automation</strong> · Choose a support message</summary>
+
+See when a bot can provide a resource, when it should decline to guess, and when it should hand off to a person.
+
+</details>
+
+[**Bonus: Play Snake**](https://swastikthakur.github.io/Swastikthakur/snake.html) · A tiny browser game, separate from the workbench.
