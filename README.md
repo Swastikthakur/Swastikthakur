@@ -18,6 +18,14 @@ I’m an AI engineer in Bengaluru. I work across **computer vision, image recogn
 
 **Tools I reach for:** Python, FastAPI, PyTorch, OpenCV, Node.js, React Native, AWS, Docker, and n8n.
 
+## Featured project: Voice AI Workflow
+
+An n8n workflow that turned call outcomes into retry decisions, human handoffs, and CRM updates. **100,000+ calls handled historically** (self-reported). The live integration is paused. The public replay uses synthetic events and cannot place calls.
+
+[![Try the Voice AI Workflow replay](https://img.shields.io/badge/Try%20the%20voice%20workflow-n8n%20demo-167D65?style=for-the-badge&logo=n8n&logoColor=white)](https://swastikthakur.github.io/voice-ai-workflow/)
+
+[Try the replay](https://swastikthakur.github.io/voice-ai-workflow/) · [View the n8n workflow and tests](https://github.com/Swastikthakur/voice-ai-workflow)
+
 ## Try the work
 
 Open the [**AI Workbench**](https://swastikthakur.github.io/Swastikthakur/) to try three interactive simulations. They use synthetic examples, not live services or employer data.
