@@ -6,6 +6,14 @@
 
 </div>
 
+## Test your voice workflow before it touches a CRM
+
+[**CallTrace Lab**](https://github.com/Swastikthakur/calltrace-lab) is a Python tool for replaying voice webhooks. It shows what happens when events arrive twice, out of order, or not at all. It runs locally with synthetic data, proposes actions without sending them, and never places a call.
+
+The idea came from building an outbound voice workflow that handled **100,000+ calls** at work. That number is from the original workflow, not from the lab.
+
+[Run the demo](https://github.com/Swastikthakur/calltrace-lab#demo) · [Try the callback replay](https://swastikthakur.github.io/voice-ai-workflow/)
+
 ## What I build
 
 I’m an AI engineer in Bengaluru. I work across **computer vision, image recognition and generation, voice AI, chatbots, and workflow automation**. I like taking a model out of a notebook and wiring it into a product people can actually use.
